@@ -1,0 +1,151 @@
+<div class="max-w-5xl mx-auto p-4 sm:p-6 bg-white shadow-lg rounded-lg">
+  <h2 class="text-2xl font-bold text-gray-800 mb-6">Gestion des Matières</h2>
+
+  <!-- Messages API -->
+  <div *ngIf="apiMessage" [ngClass]="{
+    'bg-green-100 border-green-400 text-green-700': apiMessage.type === 'success',
+    'bg-red-100 border-red-400 text-red-700': apiMessage.type === 'error'
+    }"
+       class="border px-4 py-3 rounded relative mb-4" role="alert">
+    <span class="block sm:inline">{{ apiMessage.message }}</span>
+  </div>
+
+  <!-- Formulaire -->
+  <div class="mb-8 p-4 border border-gray-200 rounded-lg">
+    <h3 class="text-xl font-semibold text-indigo-700 mb-4">{{ submitButtonText }}</h3>
+
+    <form [formGroup]="matiereForm" (ngSubmit)="onSubmit()" class="space-y-4">
+
+      <!-- Nom -->
+      <div>
+        <label for="nom" class="block text-sm font-medium text-gray-700">Nom de la Matière:</label>
+        <input id="nom" type="text" formControlName="nom"
+               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+               [ngClass]="{'border-red-500': matiereForm.get('nom')?.invalid && matiereForm.get('nom')?.touched}">
+        <div *ngIf="matiereForm.get('nom')?.invalid && matiereForm.get('nom')?.touched"
+             class="text-red-500 text-xs mt-1">
+          Le nom de la matière est requis.
+        </div>
+      </div>
+
+      <!-- Coefficient -->
+      <div>
+        <label for="coefficient" class="block text-sm font-medium text-gray-700">Coefficient (1-10):</label>
+        <input id="coefficient" type="number" formControlName="coefficient"
+               class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+               min="1" max="10"
+               [ngClass]="{'border-red-500': matiereForm.get('coefficient')?.invalid && matiereForm.get('coefficient')?.touched}">
+        <div *ngIf="matiereForm.get('coefficient')?.invalid && matiereForm.get('coefficient')?.touched"
+             class="text-red-500 text-xs mt-1">
+          <span *ngIf="matiereForm.get('coefficient')?.errors?.['required']">Le coefficient est requis.</span>
+          <span *ngIf="matiereForm.get('coefficient')?.errors?.['min'] || matiereForm.get('coefficient')?.errors?.['max']">
+            Le coefficient doit être entre 1 et 10.
+          </span>
+        </div>
+      </div>
+
+      <!-- Enseignant (Corrigé : Select et formControlName="enseignantId") -->
+      <div>
+        <label for="enseignantId" class="block text-sm font-medium text-gray-700">Enseignant:</label>
+        <select id="enseignantId" formControlName="enseignantId"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                [ngClass]="{'border-red-500': matiereForm.get('enseignantId')?.invalid && matiereForm.get('enseignantId')?.touched}">
+          <option value="" disabled>
+            <span *ngIf="isEnseignantsLoading">Chargement des enseignants...</span>
+            <span *ngIf="!isEnseignantsLoading && enseignants.length === 0">Aucun enseignant disponible</span>
+            <span *ngIf="!isEnseignantsLoading && enseignants.length > 0">-- Sélectionner un enseignant --</span>
+          </option>
+          <option *ngFor="let enseignant of enseignants" [ngValue]="enseignant.id">
+            {{ enseignant.prenom }} {{ enseignant.nom }}
+          </option>
+        </select>
+        <div *ngIf="matiereForm.get('enseignantId')?.invalid && matiereForm.get('enseignantId')?.touched"
+             class="text-red-500 text-xs mt-1">
+          L'enseignant est requis.
+        </div>
+      </div>
+
+      <!-- Classe (Corrigé : Select et formControlName="classeId") -->
+      <div>
+        <label for="classeId" class="block text-sm font-medium text-gray-700">Classe:</label>
+        <select id="classeId" formControlName="classeId"
+                class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"
+                [ngClass]="{'border-red-500': matiereForm.get('classeId')?.invalid && matiereForm.get('classeId')?.touched}">
+          <option value="" disabled>
+            <span *ngIf="isClassesLoading">Chargement des classes...</span>
+            <span *ngIf="!isClassesLoading && classes.length === 0">Aucune classe disponible</span>
+            <span *ngIf="!isClassesLoading && classes.length > 0">-- Sélectionner une classe --</span>
+          </option>
+          <option *ngFor="let classe of classes" [ngValue]="classe.id">
+            {{ classe.nom }}
+          </option>
+        </select>
+        <div *ngIf="matiereForm.get('classeId')?.invalid && matiereForm.get('classeId')?.touched"
+             class="text-red-500 text-xs mt-1">
+          La classe est requise.
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex space-x-3 pt-2">
+        <button type="submit" [disabled]="matiereForm.invalid || isLoading"
+                class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+          <span *ngIf="!isLoading">{{ submitButtonText }}</span>
+          <span *ngIf="isLoading">Chargement...</span>
+        </button>
+        <button type="button" (click)="resetForm()" [disabled]="isLoading"
+                class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:opacity-50">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Liste -->
+  <hr class="my-6 border-gray-300">
+
+  <h3 class="text-xl font-semibold text-gray-700 mb-4">Liste des Matières ({{ matieres.length }})</h3>
+
+  <div *ngIf="isLoading && matieres.length === 0" class="text-center py-4 text-indigo-600">
+    <p>Chargement des données...</p>
+  </div>
+
+  <div *ngIf="!isLoading || matieres.length > 0" class="overflow-x-auto shadow ring-1 ring-black ring-opacity-5 sm:rounded-lg">
+    <table class="min-w-full divide-y divide-gray-300">
+      <thead class="bg-gray-50">
+      <tr>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">ID</th>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">Nom</th>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">Coefficient</th>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">Enseignant</th>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">Classe</th>
+        <th class="py-3.5 px-3 text-left text-sm font-semibold text-gray-900">Actions</th>
+      </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-200 bg-white">
+      <tr *ngFor="let matiere of matieres" [class.bg-indigo-50]="matiereToEdit?.id === matiere.id">
+        <td class="px-3 py-4 text-sm font-medium text-gray-900">{{ matiere.id }}</td>
+        <td class="px-3 py-4 text-sm text-gray-900">{{ matiere.nom }}</td>
+        <td class="px-3 py-4 text-sm text-gray-900">{{ matiere.coefficient }}</td>
+        <td class="px-3 py-4 text-sm text-gray-900">{{ getEnseignantNomComplet(matiere) }}</td>
+        <td class="px-3 py-4 text-sm text-gray-900">{{ getClasseNom(matiere) }}</td>
+        <td class="px-3 py-4 text-sm text-right space-x-2">
+          <button (click)="editMatiere(matiere)" [disabled]="isLoading"
+                  class="text-indigo-600 hover:text-indigo-900 px-2 py-1 rounded border border-indigo-200 bg-indigo-50 disabled:opacity-50">
+            Éditer
+          </button>
+          <button (click)="deleteMatiere(matiere)" [disabled]="isLoading"
+                  class="text-red-600 hover:text-red-900 px-2 py-1 rounded border border-red-200 bg-red-50 disabled:opacity-50">
+            Supprimer
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="matieres.length === 0 && !isLoading">
+        <td colspan="6" class="text-center py-4 text-gray-500">Aucune matière enregistrée.</td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+

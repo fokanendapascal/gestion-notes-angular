@@ -1,0 +1,102 @@
+<div class="p-6 bg-gray-100 min-h-screen">
+  <h1 class="text-3xl font-extrabold text-gray-800 mb-6 border-b pb-2">Tableau de Bord Étudiant</h1>
+
+  <div *ngIf="isLoading$ | async" class="flex justify-center items-center p-8 bg-white shadow rounded mb-4">
+    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+    </svg>
+    Chargement des notes en cours...
+  </div>
+
+  <div *ngIf="error$ | async as error" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4" role="alert">
+    <p class="font-bold">Erreur de données</p>
+    <p>{{ error }}</p>
+  </div>
+
+  <div class="mb-6 flex items-center gap-4 bg-white p-4 rounded shadow-sm">
+    <label for="semestre" class="font-semibold text-gray-700">Filtrer par semestre :</label>
+    <select id="semestre" [(ngModel)]="selectedSemestre" (change)="filterSemestre(selectedSemestre)"
+            class="border border-gray-300 rounded-lg px-4 py-2 bg-white hover:border-blue-500 transition duration-150 ease-in-out cursor-pointer">
+      <option [ngValue]="undefined">Tous les semestres</option>
+      <option [ngValue]="1">Semestre 1</option>
+      <option [ngValue]="2">Semestre 2</option>
+    </select>
+  </div>
+
+  <ng-container *ngIf="notes$ | async as notes">
+
+    <div *ngIf="notes.length === 0 && !(isLoading$ | async) && !(error$ | async)" class="p-8 bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 rounded shadow">
+      <p class="font-bold">Information</p>
+      <p>Aucune note trouvée pour le filtre sélectionné.</p>
+    </div>
+
+    <table *ngIf="notes.length > 0" class="min-w-full bg-white shadow-lg rounded-xl overflow-hidden">
+      <caption class="p-2 text-lg font-semibold text-gray-700 caption-top sr-only">Tableau des notes de l'étudiant</caption>
+      <thead class="bg-blue-600 text-white sticky top-0">
+      <tr>
+        <th class="px-6 py-3 text-left font-medium">Matière</th>
+        <th class="px-6 py-3 text-right font-medium">Note / 20</th>
+        <th class="px-6 py-3 text-right font-medium">Coefficient</th>
+        <th class="px-6 py-3 text-center font-medium">Semestre</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr *ngFor="let note of notes" class="border-b border-gray-200 hover:bg-blue-50 transition duration-150 ease-in-out">
+        <td class="px-6 py-3 font-medium text-gray-900">{{ note.matiere?.nom }}</td>
+        <td class="px-6 py-3 text-right font-bold text-gray-700">{{ note.valeur | number:'1.2-2' }}</td>
+        <td class="px-6 py-3 text-right text-gray-600">{{ note.matiere?.coefficient | number:'1.0-0' }}</td>
+        <td class="px-6 py-3 text-center text-gray-600">{{ note.semestre }}</td>
+      </tr>
+      </tbody>
+
+      <tfoot *ngIf="moyenneGenerale$ | async as moyenne" class="bg-blue-50 border-t-2 border-blue-200">
+      <tr>
+        <td class="px-6 py-3 font-extrabold text-blue-800">Moyenne Pondérée (Affichée)</td>
+        <td class="px-6 py-3 text-right font-extrabold text-lg text-blue-700" colspan="2">
+          {{ moyenne | number:'1.2-2' }} / 20
+        </td>
+        <td class="px-6 py-3 text-center"></td>
+      </tr>
+      </tfoot>
+    </table>
+  </ng-container>
+</div>
+
+
+
+
+
+<!--<div class="p-6 bg-gray-100 min-h-screen">-->
+<!--    <h1 class="text-2xl font-bold mb-4">Dashboard Student </h1>-->
+
+<!--    <div class="mb-4 flex items-center gap-4">-->
+<!--        <label for="semestre" class="font-medium">Filtrer par semestre :</label>-->
+<!--        <select id="semestre" [(ngModel)]="selectedSemestre" (change)="filterSemestre(selectedSemestre)"-->
+<!--                  class="border rounded px-2 py-1 bg-white">-->
+<!--            <option [ngValue]="undefined">Tous</option>-->
+<!--            <option [ngValue]="1">Semestre 1</option>-->
+<!--            <option [ngValue]="2">Semestre 2</option>-->
+<!--        </select>-->
+<!--    </div>-->
+
+<!--    <table class="min-w-full bg-white shadow rounded">-->
+<!--        <thead class="bg-blue-500 text-white">-->
+<!--        <tr>-->
+<!--            <th class="px-4 py-2 text-left">Matière</th>-->
+<!--            <th class="px-4 py-2 text-left">Note</th>-->
+<!--            <th class="px-4 py-2 text-left">Coefficient</th>-->
+<!--            <th class="px-4 py-2 text-left">Semestre</th>-->
+<!--        </tr>-->
+<!--        </thead>-->
+<!--        <tbody>-->
+<!--        <tr *ngFor="let note of notes" class="border-b hover:bg-gray-100">-->
+<!--            <td class="px-4 py-2">{{ note.matiere?.nom }}</td>-->
+<!--            <td class="px-4 py-2">{{ note.valeur }}</td>-->
+<!--            <td class="px-4 py-2">{{ note.matiere?.coefficient }}</td>-->
+<!--            <td class="px-4 py-2">{{ note.semestre }}</td>-->
+<!--        </tr>-->
+<!--        </tbody>-->
+<!--    </table>-->
+<!--</div>-->
+

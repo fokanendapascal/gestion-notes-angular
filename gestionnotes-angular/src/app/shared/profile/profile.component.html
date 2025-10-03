@@ -1,0 +1,85 @@
+<div class="p-6 bg-gray-50 min-h-screen flex justify-center">
+
+  <!-- Titre -->
+  <div class="w-full max-w-lg">
+    <h1 class="text-3xl font-extrabold text-gray-800 mb-8 border-b-4 border-indigo-500 pb-2">
+      👤 Mon Profil
+    </h1>
+
+    <!-- Indicateur de Chargement -->
+    <div *ngIf="isLoading" class="flex items-center justify-center bg-white shadow-xl rounded-lg p-8">
+      <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+      </svg>
+      <span>Chargement du profil...</span>
+    </div>
+
+    <!-- Carte de Profil -->
+    <div *ngIf="user && !isLoading" class="bg-white shadow-2xl rounded-xl p-8 space-y-4">
+
+      <!-- En-tête avec rôle -->
+      <div class="flex justify-between items-center pb-4 border-b">
+        <h2 class="text-xl font-semibold text-gray-900">
+          {{ user.prenom }} {{ user.nom }}
+        </h2>
+        <!-- Utilise la méthode formatRole() du composant TS -->
+        <span class="px-3 py-1 text-sm font-bold rounded-full"
+              [ngClass]="{
+                'bg-indigo-100 text-indigo-800': user.role === 'STUDENT',
+                'bg-teal-100 text-teal-800': user.role === 'TEACHER',
+                'bg-red-100 text-red-800': user.role === 'ADMIN'
+              }">
+          {{ formatRole(user.role) }}
+        </span>
+      </div>
+
+      <!-- Détails -->
+      <div class="space-y-3">
+
+        <div class="flex justify-between border-b last:border-b-0 pb-1">
+          <span class="text-gray-500 font-medium">Email:</span>
+          <span class="text-gray-800 font-semibold">{{ user.email }}</span>
+        </div>
+
+        <!-- Ajout de la date de naissance -->
+        <div *ngIf="user.dateDeNaissance" class="flex justify-between border-b last:border-b-0 pb-1">
+          <span class="text-gray-500 font-medium">Date de Naissance:</span>
+          <!-- Utilisation du pipe date (à implémenter dans le module parent si non existant) ou affichage brut -->
+          <span class="text-gray-800">{{ user.dateDeNaissance }}</span>
+        </div>
+
+        <!-- TELEPHONE RETIRE : Cause une erreur TS2339 car il n'est pas dans UtilisateurDto -->
+
+        <div *ngIf="user.matricule" class="flex justify-between border-b last:border-b-0 pb-1">
+          <span class="text-gray-500 font-medium">Matricule:</span>
+          <span class="text-gray-800">{{ user.matricule }}</span>
+        </div>
+
+        <div *ngIf="user.specialite" class="flex justify-between border-b last:border-b-0 pb-1">
+          <span class="text-gray-500 font-medium">Spécialité:</span>
+          <span class="text-gray-800">{{ user.specialite }}</span>
+        </div>
+
+        <!-- ANNEE SCOLAIRE RETIREE : Cause une erreur TS2339 car elle n'est pas dans UtilisateurDto -->
+
+        <!-- Ajout de l'ID pour le débogage (souvent utile) -->
+        <div *ngIf="user.id" class="flex justify-between pt-4 text-xs text-gray-400">
+          <span class="font-medium">ID Utilisateur:</span>
+          <span>#{{ user.id }}</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Utilisateur non trouvé -->
+    <div *ngIf="!user && !isLoading" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded" role="alert">
+      <p class="font-bold">Erreur</p>
+      <p>Impossible de charger les informations de l'utilisateur.</p>
+    </div>
+
+  </div>
+</div>
+
+

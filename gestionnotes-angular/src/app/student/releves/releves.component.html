@@ -1,0 +1,67 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+  <h1 class="text-3xl font-bold mb-6 text-gray-800 border-b pb-2">Génération des Relevés</h1>
+
+  <div *ngIf="errorMessage" class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-4 rounded-md shadow-sm" role="alert">
+    <p class="font-bold">Erreur de génération</p>
+    <p>{{ errorMessage }}</p>
+  </div>
+
+  <div class="flex flex-wrap gap-6 mb-6">
+
+    <button (click)="downloadPdf()"
+            [disabled]="isDownloadingPdf || isDownloadingExcel"
+            class="px-6 py-3 bg-blue-600 text-white font-medium rounded-lg shadow-md hover:bg-blue-700 transition duration-150 ease-in-out disabled:bg-blue-400 disabled:cursor-not-allowed flex items-center justify-center min-w-[200px]">
+
+      <span *ngIf="!isDownloadingPdf">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L10 11.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z" clip-rule="evenodd" /><path d="M10 2a1 1 0 011 1v7a1 1 0 11-2 0V3a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+        Télécharger PDF
+      </span>
+      <span *ngIf="isDownloadingPdf" class="flex items-center">
+        <svg class="animate-spin h-5 w-5 text-white mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        PDF en cours...
+      </span>
+    </button>
+
+    <button (click)="downloadExcel()"
+            [disabled]="isDownloadingExcel || isDownloadingPdf"
+            class="px-6 py-3 bg-green-600 text-white font-medium rounded-lg shadow-md hover:bg-green-700 transition duration-150 ease-in-out disabled:bg-green-400 disabled:cursor-not-allowed flex items-center justify-center min-w-[200px]">
+
+      <span *ngIf="!isDownloadingExcel">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L10 11.586l1.293-1.293a1 1 0 111.414 1.414l-2 2a1 1 0 01-1.414 0l-2-2a1 1 0 010-1.414z" clip-rule="evenodd" /><path d="M10 2a1 1 0 011 1v7a1 1 0 11-2 0V3a1 1 0 011-1z" clip-rule="evenodd" /></svg>
+        Télécharger Excel
+      </span>
+      <span *ngIf="isDownloadingExcel" class="flex items-center">
+        <svg class="animate-spin h-5 w-5 text-white mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+        Excel en cours...
+      </span>
+    </button>
+  </div>
+
+  <p class="text-sm text-gray-500 border-t pt-4 mt-4">
+    💡 Veuillez noter que le nom du fichier généré inclut la date du jour pour faciliter l'archivage.
+  </p>
+</div>
+
+
+
+
+
+
+
+
+
+<!--<div class="p-6 bg-gray-50 min-h-screen">-->
+<!--  <h1 class="text-2xl font-bold mb-4">Relevés</h1>-->
+
+<!--  <div class="flex gap-4 mb-4">-->
+<!--    <button (click)="downloadPdf()" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">-->
+<!--      Télécharger PDF-->
+<!--    </button>-->
+<!--    <button (click)="downloadExcel()" class="px-4 py-2 bg-green-500 text-white rounded hover:bg-green-600">-->
+<!--      Télécharger Excel-->
+<!--    </button>-->
+<!--  </div>-->
+
+<!--  <p class="text-gray-600">Cliquez sur un bouton pour générer votre relevé.</p>-->
+<!--</div>-->
+

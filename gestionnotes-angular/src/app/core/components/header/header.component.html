@@ -1,0 +1,17 @@
+<header class="bg-blue-600 text-white shadow-lg sticky top-0 z-10">
+  <div class="container mx-auto flex justify-between items-center px-6 py-4">
+    <h1 class="text-xl font-bold">🎓 Gestion des Notes</h1>
+
+    <button
+      class="md:hidden text-white focus:outline-none"
+      (click)="onToggleSidebar.emit()"
+      aria-label="Toggle sidebar"
+    >
+    </button>
+
+    <nav class="hidden md:flex space-x-4">
+      <a routerLink="/auth/login" class="hover:underline">Login</a>
+      <a routerLink="/auth/register" class="hover:underline">Register</a>
+    </nav>
+  </div>
+</header>

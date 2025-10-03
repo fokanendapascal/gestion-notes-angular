@@ -1,0 +1,55 @@
+<!-- Conteneur principal de la navigation -->
+<nav class="space-y-2 p-2 pt-0">
+
+  <ng-container *ngIf="sectionedMenuItems.length === 0">
+    <div class="text-gray-400 p-2 text-sm text-center">
+      <!-- Message si le menu est vide (ex: pas de rôle) -->
+      <span *ngIf="!isSidebarCollapsed">Aucun élément de menu.</span>
+      <i *ngIf="isSidebarCollapsed" class="fas fa-exclamation-circle text-lg"></i>
+    </div>
+  </ng-container>
+
+  <ng-container *ngFor="let section of sectionedMenuItems; trackBy: trackBySection">
+
+    <!-- Titre de la section -->
+    <h3 *ngIf="!isSidebarCollapsed"
+        class="px-2 pt-4 pb-2 text-xs font-semibold uppercase text-gray-400 border-b border-gray-700/50">
+      {{ section.section }}
+    </h3>
+
+    <!-- Icône de section si la sidebar est réduite -->
+    <div *ngIf="isSidebarCollapsed" class="text-center pt-4 pb-2">
+      <i class="fas fa-dot-circle text-gray-500 text-xs"></i>
+    </div>
+
+    <!-- Rendu des liens de la section -->
+    <ul class="space-y-1">
+      <li *ngFor="let item of section.items; trackBy: trackByPath">
+        <a [routerLink]="item.path"
+           routerLinkActive="bg-blue-600 text-white"
+           [routerLinkActiveOptions]="{ exact: true }"
+           [title]="isSidebarCollapsed ? item.label : null"
+           class="flex items-center p-2 rounded-md transition-colors duration-200
+                  text-gray-300 hover:bg-gray-700">
+
+          <!-- Icône (fa-tachometer-alt, fa-users-cog, etc.) -->
+          <i class="fas text-lg w-6 flex-shrink-0 text-center"
+             [ngClass]="item.icon"></i>
+
+          <!-- Label du lien (visible uniquement si non réduit) -->
+          <span class="ml-4 overflow-hidden whitespace-nowrap"
+                [ngClass]="isSidebarCollapsed ? 'w-0 opacity-0' : 'w-auto opacity-100'">
+            {{ item.label }}
+          </span>
+        </a>
+      </li>
+    </ul>
+
+  </ng-container>
+
+</nav>
+
+
+
+
+

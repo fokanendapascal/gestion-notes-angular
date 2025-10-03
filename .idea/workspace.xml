@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="3fef761b-814e-4f39-8766-40f26e4debc4" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/gestionnotes-springBoot/src/main/java/com/gestionnotes/controller/ClasseController.java" beforeDir="false" afterPath="$PROJECT_DIR$/gestionnotes-springBoot/src/main/java/com/gestionnotes/controller/ClasseController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gestionnotes-springBoot/src/main/java/com/gestionnotes/service/impl/AuthServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/gestionnotes-springBoot/src/main/java/com/gestionnotes/service/impl/AuthServiceImpl.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/gestionnotes-springBoot" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "fokanendapascal"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/fokanendapascal/gestionnotesBackend.git",
+    "accountId": "046ece4c-915e-4351-9579-61f7711f82e1"
+  }
+}]]></component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 5
+}]]></component>
+  <component name="ProjectId" id="33Yi2rwrWLZ6aywYXH1HvNNNGRc" />
+  <component name="ProjectViewState">
+    <option name="autoscrollToSource" value="true" />
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="openDirectoriesWithSingleClick" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "master",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "/home/fokanendapascal/Documents/learnAngular/gestion-notes-angular"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="3fef761b-814e-4f39-8766-40f26e4debc4" name="Changes" comment="" />
+      <created>1759500202192</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1759500202192</updated>
+    </task>
+    <servers />
+  </component>
+</project>

@@ -1,0 +1,52 @@
+<!-- Conteneur principal: prend 100% de la hauteur de l'écran et utilise Flexbox -->
+<div class="flex h-screen bg-gray-100 relative">
+
+    <app-sidebar
+        (collapsedChange)="onCollapseChange($event)"
+        [ngClass]="{
+          'transform -translate-x-full md:translate-x-0': !isSidebarOpen,
+          'fixed z-50': isSidebarOpen
+        }">
+    </app-sidebar>
+
+    <div
+        class="flex flex-col flex-1 transition-all duration-300 min-h-full"
+        [ngClass]="{'md:ml-64': !isSidebarCollapsed, 'ml-20': isSidebarCollapsed}">
+
+        <app-header (onToggleSidebar)="toggleSidebar()"></app-header>
+
+        <main class="flex-1 overflow-y-auto p-6">
+          <router-outlet></router-outlet>
+        </main>
+
+        <app-footer></app-footer>
+    </div>
+
+</div>
+
+<!-- 3. Mobile sidebar overlay (Superposition sombre) -->
+<!--
+  Affiche un fond noir translucide en mode mobile lorsque la sidebar est ouverte.
+  (click)="closeSidebar()" permet de fermer la sidebar en cliquant à l'extérieur.
+-->
+<div
+  class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden transition-opacity duration-300"
+  *ngIf="isSidebarOpen"
+  (click)="closeSidebar()"
+></div>
+
+
+    <!-- 3. Mobile sidebar overlay (Superposition sombre) -->
+    <!--
+      Affiche un fond noir translucide en mode mobile lorsque la sidebar est ouverte.
+      (click)="closeSidebar()" permet de fermer la sidebar en cliquant à l'extérieur.
+    -->
+<div
+  class="fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden transition-opacity duration-300"
+  *ngIf="isSidebarOpen"
+  (click)="closeSidebar()"
+></div>
+
+
+
+
